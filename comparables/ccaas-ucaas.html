@@ -918,8 +918,8 @@ function fmtStat(x) { return x == null ? "n/a" : round1(x).toFixed(1) + "x"; }
 function renderPrivateStats(rows) {
   const r = multStats(rows, "ev_rev"), e = multStats(rows, "ev_ebitda");
   document.getElementById("tfoot").innerHTML = `
-    <tr><td class="lbl" colspan="6">Median (${rows.filter(d=>d.included).length} deal${rows.filter(d=>d.included).length===1?"":"s"})</td><td class="num">${fmtStat(r.med)}</td><td class="num">${fmtStat(e.med)}</td><td colspan="2"></td></tr>
-    <tr><td class="lbl" colspan="6">Mean</td><td class="num">${fmtStat(r.mean)}</td><td class="num">${fmtStat(e.mean)}</td><td colspan="2"></td></tr>`;
+    <tr><td class="lbl" colspan="5">Median (${rows.filter(d=>d.included).length} deal${rows.filter(d=>d.included).length===1?"":"s"})</td><td class="num">${fmtStat(r.med)}</td><td></td><td class="num">${fmtStat(e.med)}</td><td colspan="2"></td></tr>
+    <tr><td class="lbl" colspan="5">Mean</td><td class="num">${fmtStat(r.mean)}</td><td></td><td class="num">${fmtStat(e.mean)}</td><td colspan="2"></td></tr>`;
 }
 function renderSegSummary() {
   const segs = [...document.querySelectorAll("#view-private .chip[data-filter]")].map(c => c.dataset.filter).filter(f => f !== "all" && f !== "Europe");

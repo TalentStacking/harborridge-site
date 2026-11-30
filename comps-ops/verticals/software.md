@@ -13,14 +13,14 @@
 ## Fit rules
 US TARGETS ONLY: the target must be headquartered in the United States (the buyer can be anywhere). Skip any deal whose target is based outside the US, and list it in the report as "Non-US, not added".
 SCOPE: deals announced 2025 onward.
-MULTIPLES REQUIRED: add a deal ONLY if an EV / revenue (or EV / ARR) or EV / EBITDA multiple was disclosed, or can be computed from a disclosed enterprise value and a disclosed revenue, ARR or EBITDA figure. Deals without valuation data are NOT added; list them in the report as "No multiple, not added".
+VALUATION REQUIRED: add a deal if an EV / revenue (or EV / ARR) or EV / EBITDA multiple was disclosed or can be computed from a disclosed enterprise value and a disclosed revenue, ARR or EBITDA figure. ALSO add a deal that discloses a deal value (enterprise value, or a cash-free, debt-free price) but no revenue, ARR or EBITDA (per Cy, Nov 30 2026): ev filled, rev / ebitda / ev_rev / ev_ebitda null, included:true; it shows a dash and does not affect the medians. Deals with no disclosed value at all are NOT added; list them in the report as "No value, not added". In the report, list value-only additions separately as "Added, no multiple".
 PUBLIC TARGETS WITH ONLY AN EQUITY VALUE (per Cy, Nov 23 2026): when a US-listed target's deal discloses only an equity value (or per-share price), build the EV from the target's latest 10-Q / 10-K balance sheet: equity value + all debt (convertible notes at principal, term loans, drawn credit facilities) - cash, cash equivalents and short-term investments (exclude funds held for customers). Divide by LTM revenue (sum of the last four reported quarters, on the current/restated presentation if the company changed its revenue accounting). Add the deal to the page with that EV, rev and ev_rev. In the report, show the EV bridge, the multiple, and any analyst-quoted multiples found for comparison, and flag judgment calls (e.g. credit lines funding receivables).
 FIT if the target is mainly a software product company: enterprise applications, infrastructure and data software, cybersecurity software, vertical software, or SMB software.
 NOT a fit: IT services and consulting (that is Technology Services), CCaaS / UCaaS / CX software (that is CCaaS & UCaaS), compliance audit firms and GRC services (that is IT & Cyber Compliance), AI-native companies whose core product is AI (that is the AI page, comparables/ai.html), hardware, semiconductors, AI model labs, fintech lenders and payment processors, consumer apps, venture rounds.
 
 ## Page placement
-- On the page: control acquisitions and take-privates with a disclosed or computable multiple.
-- Report only: everything else (minority stakes, venture rounds, deals without multiples).
+- On the page: control acquisitions and take-privates with a disclosed or computable multiple, or with a disclosed deal value (EV) but no multiple.
+- Report only: everything else (minority stakes, venture rounds, deals with no disclosed value).
 
 ## Page rules
 DEALS entry example:

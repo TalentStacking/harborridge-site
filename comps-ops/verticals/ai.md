@@ -34,3 +34,5 @@ Methodology line format: "Last updated: <Month D, YYYY>".
 Hub card stat line: "<N> private deals · 11 public comps · <X.X>x median private EV/Rev" (median over all deals with ev_rev).
 
 Per Cy (Nov 23 2026): the Vantora (fka UP.Labs) / Silversmith growth investment sits on the AI page (AI Applications), not Technology Services. Keep it there and do not remove it.
+
+Security tiebreak (per Cy, Nov 30 2026): the target decides the page. AI-native targets whose product is AI (models, agents, AI infrastructure, AI observability) go here even when a security company buys them (e.g. CrowdStrike / Fiddler AI). Targets whose product is security, including security for AI (guardrails, AI firewalls, model scanning), go on the IT Compliance & Cybersecurity page, not here.

@@ -1,6 +1,6 @@
-# Vertical: IT & Cyber Compliance
+# Vertical: IT Compliance & Cybersecurity
 
-- Vertical name (for commit message): IT & Cyber Compliance
+- Vertical name (for commit message): IT Compliance & Cybersecurity (renamed from IT & Cyber Compliance, Nov 30 2026; URL unchanged)
 - Page: comparables/it-cyber-compliance.html (URL /comparables/it-cyber-compliance)
 - Slack channel: #cyber-and-compliance-deals (C0B6NKBMGB1)
 
@@ -34,7 +34,8 @@ For each deal in the Slack digest, search Zoho Leads (searchRecords, word = comp
 
 ## Fit rules
 FIT if the target is mainly in IT or cyber compliance: compliance audit and assessment firms (3PAO, C3PAO, CMMC RPO, SOC / ISO / HITRUST / PCI / IRAP / FedRAMP assessors), compliance and GRC software, GRC-as-a-service and cyber compliance advisory, CMMC / FedRAMP specialists, TICC certification platforms, and offensive security bought by a compliance player (e.g. A-LIGN / Pathfynder). Include growth or minority investments into such firms (say so in Note, as with Insight Assurance / Marlin Equity).
-NOT a fit: general MSPs / MSSPs, SOC / MDR shops, federal IT integrators and defense contractors without a compliance core, AI-security or endpoint product companies, cyber insurtech, training / certification-of-people companies, megacap tuck-ins unrelated to compliance.
+ALSO FIT (per Cy, Nov 30 2026): cybersecurity software and cybersecurity services. See "Cybersecurity scope" below.
+NOT a fit: general MSPs without a security focus, federal IT integrators and defense contractors without a compliance or security core, cyber insurtech, training / certification-of-people companies, megacap tuck-ins unrelated to compliance.
 
 
 ## Page placement
@@ -45,8 +46,16 @@ NOT a fit: general MSPs / MSSPs, SOC / MDR shops, federal IT integrators and def
 DEALS entry example:
 {date:"2026-11-09", target:"Insight Assurance", acquirer:"Marlin Equity Partners", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"Audit / Assessment (SOC, CMMC, FedRAMP)", categories:["Audit & Assessment"], desc:"Growth investment in a SOC, CMMC, FedRAMP and HITRUST attestation firm; its first institutional capital.", url:"https://...", included:true},
 vertical labels: "Audit / Assessment (SOC, ISO)", "CMMC Compliance Services", "Compliance SaaS (GRC)", "GRC Services", "Cyber Services (Offensive Security)", "TICC (Europe)".
-categories (only these six, exactly ONE per deal; per Cy Nov 21 2026, never list a deal in two categories, pick the best fit; European targets always go in "Europe"): "Audit & Assessment" (assessors, auditors, attestation, certification bodies), "Compliance SaaS" (compliance / GRC software), "Cyber & GRC Services" (GRC advisory, managed compliance, cyber services), "CMMC / FedRAMP" (CMMC, FedRAMP, NIST 800-171, DoD / federal compliance), "TICC" (testing, inspection, certification and compliance roll-ups and global TIC players), "Europe".
+categories (only these seven, exactly ONE per deal; per Cy Nov 21 2026, never list a deal in two categories, pick the best fit; European targets always go in "Europe"): "Cybersecurity Software" (security software and platforms: identity, cloud, endpoint, network, OT / IoT, data security, threat intelligence, security for AI), "Audit & Assessment" (assessors, auditors, attestation, certification bodies), "Compliance SaaS" (compliance / GRC software), "Cyber & GRC Services" (GRC advisory, managed compliance, MSSP / MDR / offensive security and other cyber services), "CMMC / FedRAMP" (CMMC, FedRAMP, NIST 800-171, DoD / federal compliance), "TICC" (testing, inspection, certification and compliance roll-ups and global TIC players), "Europe".
 Methodology line format: "Last updated: <Month D, YYYY>, 5:00 PM PT".
-Hub card stat line: "<N> private deals · <X.X>x median EV/EBITDA".
+Hub card name "IT Compliance & Cybersecurity"; stat line: "<N> private deals · <M> public comps · <X.X>x median cyber software EV/Rev · <Y.Y>x median EV/EBITDA" (EV/Rev median over the Cybersecurity Software category only; EV/EBITDA over all deals).
 
 Per Cy (Nov 25 2026): any EV / EBITDA (or other multiple) that is not publicly disclosed, i.e. estimated from industry research, must carry est:true on the deal row. The page then shows the hover note "Estimated based on industry research, not publicly available information". Harbor Ridge-advised deals (Core Business Solutions, Qmulos) are actuals and do not get est:true.
+
+## Cybersecurity scope (per Cy, Nov 30 2026)
+The Software page no longer covers cybersecurity: all cyber deals and the cyber public comps (CrowdStrike, Zscaler, Okta, Qualys, Rubrik) moved here. Every deal goes on exactly ONE page.
+- Cybersecurity Software (category "Cybersecurity Software"): US-based security software targets, 2025 onward, control acquisitions and take-privates. Same valuation rule as the Software page: add only if an EV / revenue, EV / ARR or EV / EBITDA multiple was disclosed or can be computed from disclosed figures, or a deal value was disclosed (ev filled, multiples null). No value at all: report only. Rows need ev, rev, ev_rev (and ebitda / ev_ebitda when known); never est:true unless the multiple is an estimate. No outlier exclusions in this category. desc: about 150 characters, one fact clause plus " Rationale: <one sentence>".
+- Cybersecurity services (MSSP, MDR, SOC-as-a-service, offensive security, incident response): category "Cyber & GRC Services"; price not required, same as compliance services.
+- AI tiebreak: the target decides the page, never the buyer. If the target's product is AI itself (models, agents, AI infrastructure, AI observability), it goes on the AI page even when a security company buys it (e.g. CrowdStrike / Fiddler AI). If the product's job is security, including security for AI (prompt-injection guardrails, AI firewalls, model scanning), it goes here under Cybersecurity Software.
+- Extra searches each run: "cybersecurity acquisition", "security software acquires", "identity security acquisition", "cloud security acquisition", "take-private cybersecurity", "MSSP acquired", "MDR acquisition", "AI security startup acquired", plus the Kroll Cybersecurity Sector Update (quarterly) for multiples.
+- Slack digest: cyber deals go under the existing "Cybersecurity" header and are now "On site: added" when they meet the rules above.

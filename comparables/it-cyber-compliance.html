@@ -419,6 +419,13 @@
       </div>
     </div>
 
+    <div class="filters" id="public-filters">
+      <span class="filter-label">Segment</span>
+      <button class="chip active" data-pfilter="all">All <span class="count" id="pf-all"></span></button>
+      <button class="chip" data-pfilter="compliance">IT Compliance &amp; Gov IT <span class="count" id="pf-compliance"></span></button>
+      <button class="chip" data-pfilter="cyber">Cybersecurity Software <span class="count" id="pf-cyber"></span></button>
+    </div>
+
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search company..." id="public-search">
       <span class="result-count" id="public-result-count">11 companies</span>
@@ -731,7 +738,7 @@ function renderPrivate() {
 function renderPublic() {
   const tbody = document.getElementById("public-tbody");
   const q = (document.getElementById("public-search").value || "").toLowerCase();
-  const rows = PUBLIC.filter(c => !q || c.name.toLowerCase().includes(q) || c.ticker.toLowerCase().includes(q) || c.segment.toLowerCase().includes(q));
+  const rows = PUBLIC.filter(c => pubMatch(c) && (!q || c.name.toLowerCase().includes(q) || c.ticker.toLowerCase().includes(q) || c.segment.toLowerCase().includes(q)));
   tbody.innerHTML = rows.map(c => {
     const r40Class = c.r40 >= 40 ? 'r40-pos' : (c.r40 < 20 ? 'r40-neg' : '');
     const excl = c.included ? '' : '<span class="excluded-tag">Excl.</span>';
@@ -749,8 +756,40 @@ function renderPublic() {
     `;
   }).join("");
   setText("public-result-count", rows.length + " compan" + (rows.length === 1 ? "y" : "ies"));
+  renderPublicStats();
+}
+let publicFilter = "all";
+function pubMatch(c) {
+  if (publicFilter === "all") return true;
+  const cyber = c.segment === "Cybersecurity Software";
+  return publicFilter === "cyber" ? cyber : !cyber;
+}
+// Hero stats follow the segment button (search box does not change them).
+function renderPublicStats() {
+  const pinc = PUBLIC.filter(c => c.included && pubMatch(c));
+  const label = publicFilter === "cyber" ? "Cybersecurity software, " : (publicFilter === "compliance" ? "IT compliance & gov IT, " : "Public market, ");
+  const nExcl = PUBLIC.filter(c => !c.included && pubMatch(c)).length;
+  setText("pub-constituents", label + pinc.length + " constituents" + (nExcl ? " (ex-outliers)" : ""));
+  const pe = pinc.map(c => c.ev_ebitda).filter(v => v != null && v > 0), pr = pinc.map(c => c.ev_rev).filter(v => v != null);
+  setText("pub-med-rev", pr.length ? round1(medOf(pr)).toFixed(1) + "x" : "n/a");
+  // Fewer than 4 meaningful EBITDA multiples (e.g. cyber software, mostly n/m) shows n/m rather than a thin median.
+  setText("pub-med-ebitda", pe.length >= 4 ? round1(medOf(pe)).toFixed(1) + "x" : "n/m");
+  setText("pub-avg-r40", pinc.length ? String(Math.round(avgOf(pinc.map(c => c.growth + c.margin)) + 1e-9)) : "n/a");
+  setText("pub-med-growth", pinc.length ? round1(medOf(pinc.map(c => c.growth))).toFixed(1) + "%" : "n/a");
+  ["all","compliance","cyber"].forEach(f => {
+    const n = PUBLIC.filter(c => f === "all" || (f === "cyber") === (c.segment === "Cybersecurity Software")).length;
+    setText("pf-" + f, n);
+  });
 }
 document.getElementById("public-search").addEventListener("input", renderPublic);
+document.querySelectorAll("#public-filters .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#public-filters .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    publicFilter = chip.dataset.pfilter;
+    renderPublic();
+  });
+});
 
 // ============ PUBLIC COMPS: LIVE REFRESH ============
 // Pulls current price and market cap for the live:true (US-listed) names from /api/quotes?set=compliance.
@@ -942,14 +981,7 @@ function computeHeadline() {
   const p = PUBLIC.length;
   const pinc = PUBLIC.filter(c => c.included);
   setText("public-count", p);
-  setText("pub-constituents", "Public market, " + pinc.length + " constituents (ex-outliers)");
-  if (pinc.length) {
-    const pe = pinc.map(c => c.ev_ebitda).filter(v => v != null), pr = pinc.map(c => c.ev_rev).filter(v => v != null);
-    if (pr.length) setText("pub-med-rev", round1(medOf(pr)).toFixed(1) + "x");
-    if (pe.length) setText("pub-med-ebitda", round1(medOf(pe)).toFixed(1) + "x");
-    setText("pub-avg-r40", String(Math.round(avgOf(pinc.map(c => c.growth + c.margin)) + 1e-9)));
-    setText("pub-med-growth", round1(medOf(pinc.map(c => c.growth))).toFixed(1) + "%");
-  }
+  renderPublicStats();
 }
 
 // ============ STAT SPARKLINES (computed from DEALS) ============

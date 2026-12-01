@@ -171,6 +171,8 @@
 
   /* Segment stats */
   #comps-table tfoot td { background: var(--cream, #f7f3ea); font-weight: 600; border-top: 2px solid var(--card-border); }
+  #public-tfoot td { background: var(--cream, #f7f3ea); font-weight: 600; border-top: 2px solid var(--card-border); }
+  #public-tfoot td.lbl { color: var(--green-deep); letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
   #comps-table tfoot td.lbl { color: var(--green-deep); letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
   .seg-summary { margin-top: 18px; }
   .seg-summary .ss-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
@@ -467,6 +469,7 @@
           </tr>
         </thead>
         <tbody id="public-tbody"></tbody>
+        <tfoot id="public-tfoot"></tfoot>
       </table>
     </div>
 
@@ -773,6 +776,18 @@ function renderPrivate() {
 }
 
 // ============ RENDER PUBLIC ============
+// Median / mean footer for the public comps table (included companies in the current view).
+// Multiples need 4+ data points (else n/a), matching the email rule; negative or n/m EBITDA multiples are left out.
+function renderPublicFoot(rows) {
+  const inc = rows.filter(c => c.included !== false);
+  const vals = k => inc.map(c => (k === "r40" && c.margin !== undefined) ? ((c.r40 === null || c.growth == null || c.margin == null) ? null : c.growth + c.margin) : c[k]).filter(v => v != null && !(k === "ev_ebitda" && v <= 0));
+  const fmt = (k, x) => x == null ? '<span class="na">n/a</span>' : (k.startsWith("ev_") ? round1(x).toFixed(1) + "x" : (k === "r40" ? String(Math.round(x + 1e-9)) : round1(x).toFixed(1) + "%"));
+  const cell = (k, f) => { const v = vals(k); const ok = k.startsWith("ev_") ? v.length >= 4 : v.length > 0; return `<td class="num">${fmt(k, ok ? f(v) : null)}</td>`; };
+  const n = inc.length;
+  document.getElementById("public-tfoot").innerHTML = n ? `
+    <tr><td class="lbl" colspan="3">Median (${n} compan${n === 1 ? "y" : "ies"})</td>${['ev_rev', 'ev_ebitda', 'growth', 'margin', 'r40'].map(k => cell(k, medOf)).join("")}</tr>
+    <tr><td class="lbl" colspan="3">Mean</td>${['ev_rev', 'ev_ebitda', 'growth', 'margin', 'r40'].map(k => cell(k, avgOf)).join("")}</tr>` : "";
+}
 function renderPublic() {
   const tbody = document.getElementById("public-tbody");
   const q = (document.getElementById("public-search").value || "").toLowerCase();
@@ -793,6 +808,7 @@ function renderPublic() {
       </tr>
     `;
   }).join("");
+  renderPublicFoot(rows);
   setText("public-result-count", rows.length + " compan" + (rows.length === 1 ? "y" : "ies"));
 }
 let publicFilter = "all";
@@ -1033,7 +1049,7 @@ function computeHeadline() {
     setText("pub-med-ebitda", pe.length ? round1(medOf(pe)).toFixed(1) + "x" : "n/a");
     setText("pub-ebitda-desc", pe.length + " companies with meaningful EBITDA");
     setText("pub-avg-r40", String(Math.round(avgOf(pr40.map(c => c.growth + c.margin)) + 1e-9)));
-    setText("pub-med-growth", round1(medOf(pr40.map(c => c.growth))).toFixed(1) + "%");
+    setText("pub-med-growth", round1(medOf(pinc.map(c => c.growth))).toFixed(1) + "%");
   }
 }
 

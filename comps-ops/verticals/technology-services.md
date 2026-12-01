@@ -46,3 +46,6 @@ Methodology line format: "Last updated: <Month D, YYYY>, 5:00 PM PT".
 Hub card stat line: "<N> private deals · 6 public comps · <X.X>x median public EV/EBITDA" (keep the public numbers unless the quarterly task changed them).
 
 Per Cy (Nov 23 2026): Vantora (fka UP.Labs) / Silversmith was moved to the AI page. Do not re-add it here.
+
+## Cross-listing with AI (per Cy, Dec 1 2026)
+An AI-first services firm that is a named Anthropic or OpenAI partner (or similar frontier-lab services partner) is a clear fit for both this page and the AI page: add it here in "AI Services" and it may also appear on the AI page with identical figures. Borderline cases (e.g. a general IT services firm with some AI work) stay on this page only and go in the report under "Borderline cross-listing, needs Cy's call". See Cross-listing in the PLAYBOOK.

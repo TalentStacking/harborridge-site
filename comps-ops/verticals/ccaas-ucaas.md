@@ -45,3 +45,6 @@ vertical labels: "UCaaS", "CCaaS", "UCaaS (Europe)", "CCaaS / CX AI", "UCaaS / C
 categories (only these four, exactly ONE per deal; per Cy Nov 21 2026, never list a deal in two categories, pick the best fit; European targets always go in "Europe"): "CCaaS" if the vertical mentions CCaaS, CC, contact center or WEM; "UCaaS" if it mentions UCaaS, UC, cloud PBX or unified communications; "CX AI" if it mentions CX AI; "Europe" for European targets.
 Methodology line format: "Last updated: <Month D, YYYY>" (keep any time suffix already on the page).
 Hub card stat line: "<N> private deals · <X.X>x median EV/Rev · <Y.Y>x median EV/EBITDA".
+
+## Contact center AI (per Cy, Nov 30 2026)
+AI-native targets whose product is AI for contact centers or customer experience (e.g. Level AI / Five9, Cresta / Salesforce) belong on this page in the "CX AI" category and never also on the AI page. Every deal goes on exactly one page.

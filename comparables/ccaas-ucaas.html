@@ -423,7 +423,7 @@
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search ticker..." id="public-search">
       <span class="result-count" id="public-result-count">6 companies</span>
-      <span class="as-of" id="public-as-of">As of Nov 10, 2026 · 2:59 PM ET</span>
+      <span class="as-of" id="public-as-of">As of Dec 1, 2026 · 1:44 PM ET</span>
       <button type="button" class="refresh-btn" id="public-refresh" title="Pull current prices and market caps">↻ Refresh</button>
       <span class="refresh-msg" id="public-refresh-msg" role="status"></span>
       <a class="csv-link" href="#" id="public-csv">⬇ Download CSV</a>
@@ -467,7 +467,7 @@
       <p><strong>Financial definitions.</strong> LTM revenue and EBITDA are trailing twelve months (last fiscal year plus fiscal year-to-date, less the prior-year period) from company earnings releases. EBITDA is company-reported adjusted EBITDA; for Zoom, non-GAAP operating income plus depreciation and amortization; for NICE, its reported non-GAAP EBITDA. Net debt is total debt less cash and investments at the latest quarter-end. Growth and gross margin are fiscal year-to-date versus the prior-year period (GAAP gross margin).</p>
       <p><strong>Rule of 40.</strong> Fiscal year-to-date revenue growth plus LTM EBITDA margin. A commonly used efficiency benchmark for SaaS and tech services businesses.</p>
       <p><strong>EV / EBITDA over time.</strong> Each quarterly point uses that quarter-end closing price, basic weighted-average shares, net debt at quarter-end and LTM EBITDA through that quarter, for the current constituents only. The final point is today's live value.</p>
-      <div class="updated" id="public-updated">Financials as of latest reported quarter (through Sep 30, 2026; Zoom through Jul 31, 2026). Prices last saved: November 10, 2026, 2:59 PM ET.</div>
+      <div class="updated" id="public-updated">Financials as of latest reported quarter (through Sep 30, 2026; Zoom through Oct 31, 2026). Prices last saved: December 1, 2026, 1:44 PM ET.</div>
     </div>
 
   </div>
@@ -554,17 +554,17 @@ const DEALS = [
 ];
 
 // ============ PUBLIC COMPS ============
-// Price / market cap: Finnhub, Nov 10, 2026 2:59 PM ET (updated live by the Refresh button).
+// Price / market cap: Finnhub, Dec 1, 2026 1:44 PM ET (updated live by the Refresh button).
 // rev, ebitda = trailing twelve months ($M) = last fiscal year + fiscal YTD − prior-year YTD, from company earnings releases (SEC 8-K / 6-K).
 // ebitda = company-reported adjusted EBITDA; ZM = non-GAAP operating income + D&A; NICE = reported non-GAAP EBITDA.
 // net_debt = total debt − cash & investments at latest quarter-end (negative = net cash). ev = mcap + net_debt.
 // growth = fiscal YTD revenue growth YoY (%); gm = fiscal YTD GAAP gross margin (%); r40 = growth + TTM EBITDA margin.
 const PUBLIC = [
-  {ticker:"FIVN", name:"Five9",       price:27.74, mcap:2073,  net_debt:52.1,    ev:2125,  rev:1241.4, ebitda:303.1,  ev_rev:1.7, ev_ebitda:7.0,  growth:10.9, gm:54.2, r40:35},
-  {ticker:"RNG",  name:"RingCentral", price:72.94, mcap:6161,  net_debt:900.5,   ev:7061,  rev:2621.1, ebitda:705.6,  ev_rev:2.7, ev_ebitda:10.0, growth:5.7,  gm:72.4, r40:33},
-  {ticker:"NICE", name:"NICE",        price:93.24, mcap:5449,  net_debt:-350.9,  ev:5098,  rev:3128.1, ebitda:952.8,  ev_rev:1.6, ev_ebitda:5.4,  growth:8.5,  gm:63.6, r40:39},
-  {ticker:"ZM",   name:"Zoom",        price:90.96, mcap:26540, net_debt:-7249.7, ev:19291, rev:4993.1, ebitda:2146.1, ev_rev:3.9, ev_ebitda:9.0,  growth:5.2,  gm:77.5, r40:48},
-  {ticker:"EGHT", name:"8x8",         price:2.17,  mcap:313,   net_debt:206.0,   ev:519,   rev:752.5,  ebitda:98.5,   ev_rev:0.7, ev_ebitda:5.3,  growth:4.6,  gm:60.4, r40:18},
+  {ticker:"FIVN", name:"Five9",       price:24.35, mcap:1819,  net_debt:52.1,    ev:1872,  rev:1241.4, ebitda:303.1,  ev_rev:1.5, ev_ebitda:6.2,  growth:10.9, gm:54.2, r40:35},
+  {ticker:"RNG",  name:"RingCentral", price:70.44, mcap:5949,  net_debt:900.5,   ev:6850,  rev:2621.1, ebitda:705.6,  ev_rev:2.6, ev_ebitda:9.7,  growth:5.7,  gm:72.4, r40:33},
+  {ticker:"NICE", name:"NICE",        price:89.48, mcap:5229,  net_debt:-350.9,  ev:4878,  rev:3128.1, ebitda:952.8,  ev_rev:1.6, ev_ebitda:5.1,  growth:8.5,  gm:63.6, r40:39},
+  {ticker:"ZM",   name:"Zoom",        price:89.54, mcap:26126, net_debt:-7293.1, ev:18833, rev:5053.9, ebitda:2178.7, ev_rev:3.7, ev_ebitda:8.6,  growth:5.1,  gm:78.1, r40:48},
+  {ticker:"EGHT", name:"8x8",         price:2.05,  mcap:296,   net_debt:206.0,   ev:502,   rev:752.5,  ebitda:98.5,   ev_rev:0.7, ev_ebitda:5.1,  growth:4.6,  gm:60.4, r40:18},
 ];
 
 // ============ STATE ============

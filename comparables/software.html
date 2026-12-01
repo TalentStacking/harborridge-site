@@ -293,7 +293,7 @@
   <div class="meta">
     <span id="meta-count">53 private transactions</span>
     <span>$ in millions</span>
-    <span id="meta-updated">Private: updated Mondays · Public: as of Nov 17, 2026</span>
+    <span id="meta-updated">Private: updated Mondays · Public: as of Dec 1, 2026</span>
   </div>
 
   <form class="digest-inline" data-subscribe novalidate>
@@ -445,7 +445,7 @@
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search company..." id="public-search">
       <span class="result-count" id="public-result-count">26 companies</span>
-      <span class="as-of" id="public-as-of">As of Nov 17, 2026</span>
+      <span class="as-of" id="public-as-of">As of Dec 1, 2026 · 1:44 PM ET</span>
       <button type="button" class="refresh-btn" id="public-refresh" title="Pull current prices and market caps for US-listed names">↻ Refresh</button>
       <span class="refresh-msg" id="public-refresh-msg" role="status"></span>
       <a class="csv-link" href="#" id="public-csv">⬇ Download CSV</a>
@@ -491,10 +491,10 @@
     <div class="methodology">
       <div class="method-label">Public Comps Methodology</div>
       <p><strong>Universe.</strong> US-listed software companies covered by our live price feed, grouped into five segments: Enterprise Applications (Salesforce, ServiceNow, Workday, Adobe, Atlassian), Infrastructure &amp; Data (Snowflake, Datadog, MongoDB, Dynatrace, GitLab), Cybersecurity (CrowdStrike, Zscaler, Okta, Qualys, Rubrik), Vertical Software (Veeva, AppFolio, Procore, ServiceTitan, Waystar) and SMB/Consumer (HubSpot, Shopify, Paycom, Paylocity, Klaviyo). Contact center and communications software is covered on the CCaaS &amp; UCaaS page.</p>
-      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of November 17, 2026. Click Refresh to pull current share prices and market caps for all 26 companies; EV is recalculated holding net debt constant, and the multiples are recomputed against the same LTM financials. EV / EBITDA is shown as n/m where EBITDA is negative or the multiple exceeds 100x.</p>
+      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of December 1, 2026. Click Refresh to pull current share prices and market caps for all 26 companies; EV is recalculated holding net debt constant, and the multiples are recomputed against the same LTM financials. EV / EBITDA is shown as n/m where EBITDA is negative or the multiple exceeds 100x.</p>
       <p><strong>EV / Revenue over time.</strong> Each quarterly point uses that quarter-end closing price, diluted weighted-average shares, net debt (total debt less cash and short-term investments) and LTM revenue from SEC filings for the latest fiscal quarter ended on or before that date, for all 25 companies. The final point is today's live value.</p>
-      <p><strong>Growth and Rule of 40.</strong> Growth is LTM revenue growth year over year. Rule of 40 is growth plus LTM EBITDA margin.</p>
-      <div class="updated" id="public-updated">Figures as of November 17, 2026. Refresh updates all 26 companies.</div>
+      <p><strong>Growth and Rule of 40.</strong> Growth is fiscal year-to-date revenue growth year over year. Rule of 40 is growth plus LTM EBITDA margin.</p>
+      <div class="updated" id="public-updated">Financials as of latest reported quarter (through Oct 31, 2026). Prices last saved: December 1, 2026, 1:44 PM ET.</div>
     </div>
 
   </div>
@@ -616,38 +616,43 @@ const DEALS = [
 ];
 
 // ============ PUBLIC COMPS ============
-// US-listed software companies, five segments. US$ millions, as of Nov 17, 2026.
-// growth = LTM revenue growth YoY (%); margin = LTM EBITDA margin (%); r40 = growth + margin. included:false = shown but excluded from averages.
-// rev = EV / EV-Rev multiple; ebitda = rev x margin; net_debt = EV - market cap. ev_ebitda null = n/m (negative EBITDA or above 100x).
+// US-listed software companies, five segments. US$ millions, as of Dec 1, 2026. EV = market cap (/api/quotes?set=software, Dec 1, 2026 1:44 PM ET) + net_debt.
+// Rebuilt Dec 1, 2026 from each company's latest earnings release: rev = LTM (last fiscal year + fiscal YTD - prior-year YTD);
+// ebitda = company-reported adjusted EBITDA where reported (WAY, PAYC, PCTY), otherwise non-GAAP operating income + D&A from the cash flow statement
+//   (SHOP: GAAP operating income + stock-based compensation + ROU impairment as its non-GAAP operating income proxy).
+// Latest periods: Sep 30, 2026 for NOW, DDOG, DT (Q2 FY27), TEAM (Q1 FY27), APPF, PCOR, WAY, HUBS, SHOP, PAYC, PCTY (Q1 FY27), KVYO, QLYS;
+//   Oct 31, 2026 for WDAY, CRWD, ZS (Q1 FY27), RBRK; Aug 28, 2026 for ADBE (Q3 FY26); Jul 31, 2026 for CRM, SNOW, MDB, GTLB, VEEV, OKTA, TTAN.
+// net_debt = total debt (notes, converts, term loans, revolver, commercial paper; excl. leases) - cash and short-term investments at that quarter-end.
+// growth = fiscal YTD revenue growth YoY (%); margin = LTM EBITDA / LTM revenue (%); r40 = growth + margin. ev_ebitda null = n/m (negative EBITDA or above 100x).
 // live:true: Refresh pulls price and market cap from /api/quotes?set=software and recomputes EV = market cap + net_debt.
 // BSP: listed Jul 1 2026 (files 6-K). LTM to Sep 30 2026: rev = FY25 1,310 + 9M26 2,086 - 9M25 917; EBITDA = adjusted operating income (FY25 613 + 9M26 1,113 - 9M25 432) + PP&E depreciation ~5; net debt = debt 4,907 - cash 1,021; mkt cap $44.40 x 640M sh. Joins the EV/Revenue history from Q4 2026.
 const PUBLIC = [
-  {name:"Salesforce", ticker:"CRM", segment:"Enterprise Applications", ev:190800, ev_rev:4.3, ev_ebitda:14.6, growth:10.8, margin:29.4, rev:44372, ebitda:13045, net_debt:30900, live:true, included:true},
-  {name:"ServiceNow", ticker:"NOW", segment:"Enterprise Applications", ev:100000, ev_rev:6.5, ev_ebitda:31.0, growth:20.5, margin:21.0, rev:15385, ebitda:3231, net_debt:3800, live:true, included:true},
-  {name:"Workday", ticker:"WDAY", segment:"Enterprise Applications", ev:44800, ev_rev:4.4, ev_ebitda:28.2, growth:12.8, margin:15.6, rev:10182, ebitda:1588, net_debt:300, live:true, included:true},
-  {name:"Adobe", ticker:"ADBE", segment:"Enterprise Applications", ev:93000, ev_rev:3.6, ev_ebitda:9.4, growth:12.9, margin:38.2, rev:25833, ebitda:9868, net_debt:1100, live:true, included:true},
-  {name:"Atlassian", ticker:"TEAM", segment:"Enterprise Applications", ev:35600, ev_rev:5.2, ev_ebitda:52.5, growth:23.7, margin:9.9, rev:6846, ebitda:678, net_debt:100, live:true, included:true},
-  {name:"Snowflake", ticker:"SNOW", segment:"Infrastructure &amp; Data", ev:95300, ev_rev:17.5, ev_ebitda:null, growth:35.1, margin:-19.1, rev:5446, ebitda:-1040, net_debt:500, live:true, included:true},
-  {name:"Datadog", ticker:"DDOG", segment:"Infrastructure &amp; Data", ev:55100, ev_rev:12.9, ev_ebitda:null, growth:35.2, margin:4.0, rev:4271, ebitda:171, net_debt:-3900, live:true, included:true},
-  {name:"MongoDB", ticker:"MDB", segment:"Infrastructure &amp; Data", ev:21700, ev_rev:7.8, ev_ebitda:null, growth:30.5, margin:0.5, rev:2782, ebitda:14, net_debt:-2400, live:true, included:true},
-  {name:"Dynatrace", ticker:"DT", segment:"Infrastructure &amp; Data", ev:11800, ev_rev:5.4, ev_ebitda:37.5, growth:17.4, margin:14.4, rev:2185, ebitda:315, net_debt:-500, live:true, included:true},
-  {name:"GitLab", ticker:"GTLB", segment:"Infrastructure &amp; Data", ev:6200, ev_rev:5.9, ev_ebitda:null, growth:21.3, margin:-5.6, rev:1051, ebitda:-59, net_debt:-1300, live:true, included:true},
-  {name:"CrowdStrike", ticker:"CRWD", segment:"Cybersecurity", ev:218700, ev_rev:40.5, ev_ebitda:null, growth:25.8, margin:2.0, rev:5400, ebitda:108, net_debt:-4200, live:true, included:true},
-  {name:"Zscaler", ticker:"ZS", segment:"Cybersecurity", ev:28500, ev_rev:8.5, ev_ebitda:null, growth:24.9, margin:1.3, rev:3353, ebitda:44, net_debt:-1600, live:true, included:true},
-  {name:"Okta", ticker:"OKTA", segment:"Cybersecurity", ev:27800, ev_rev:9.0, ev_ebitda:86.6, growth:10.6, margin:10.4, rev:3089, ebitda:321, net_debt:-2200, live:true, included:true},
-  {name:"Qualys", ticker:"QLYS", segment:"Cybersecurity", ev:5600, ev_rev:7.8, ev_ebitda:21.5, growth:10.7, margin:36.2, rev:718, ebitda:260, net_debt:-500, live:true, included:true},
-  {name:"Rubrik", ticker:"RBRK", segment:"Cybersecurity", ev:20000, ev_rev:12.9, ev_ebitda:null, growth:37.9, margin:-17.1, rev:1550, ebitda:-265, net_debt:-600, live:true, included:true},
-  {name:"Veeva Systems", ticker:"VEEV", segment:"Vertical Software", ev:40300, ev_rev:11.6, ev_ebitda:37.3, growth:17.6, margin:31.1, rev:3474, ebitda:1080, net_debt:-7000, live:true, included:true},
-  {name:"AppFolio", ticker:"APPF", segment:"Vertical Software", ev:7300, ev_rev:6.7, ev_ebitda:33.6, growth:18.6, margin:19.9, rev:1090, ebitda:217, net_debt:-300, live:true, included:true},
-  {name:"Procore", ticker:"PCOR", segment:"Vertical Software", ev:11700, ev_rev:7.8, ev_ebitda:null, growth:18.7, margin:6.9, rev:1500, ebitda:104, net_debt:400, live:true, included:true},
-  {name:"ServiceTitan", ticker:"TTAN", segment:"Vertical Software", ev:7400, ev_rev:6.9, ev_ebitda:null, growth:20.9, margin:-7.0, rev:1072, ebitda:-75, net_debt:-400, live:true, included:true},
-  {name:"Waystar", ticker:"WAY", segment:"Vertical Software", ev:6600, ev_rev:5.2, ev_ebitda:14.9, growth:21.2, margin:35.0, rev:1269, ebitda:444, net_debt:1200, live:true, included:true},
-  {name:"HubSpot", ticker:"HUBS", segment:"SMB/Consumer", ev:9700, ev_rev:2.7, ev_ebitda:43.5, growth:17.1, margin:6.2, rev:3593, ebitda:223, net_debt:-1100, live:true, included:true},
-  {name:"Shopify", ticker:"SHOP", segment:"SMB/Consumer", ev:179200, ev_rev:12.7, ev_ebitda:69.4, growth:31.6, margin:18.3, rev:14110, ebitda:2582, net_debt:-4600, live:true, included:true},
-  {name:"Paycom", ticker:"PAYC", segment:"SMB/Consumer", ev:11900, ev_rev:5.4, ev_ebitda:14.2, growth:10.2, margin:38.1, rev:2204, ebitda:840, net_debt:600, live:true, included:true},
-  {name:"Paylocity", ticker:"PCTY", segment:"SMB/Consumer", ev:9300, ev_rev:5.1, ev_ebitda:21.1, growth:10.7, margin:24.1, rev:1824, ebitda:440, net_debt:0, live:true, included:true},
-  {name:"Bending Spoons", ticker:"BSP", segment:"SMB/Consumer", ev:32300, ev_rev:13.0, ev_ebitda:24.9, growth:127.5, margin:52.4, rev:2479, ebitda:1299, net_debt:3885, live:true, included:true},
-  {name:"Klaviyo", ticker:"KVYO", segment:"SMB/Consumer", ev:5700, ev_rev:3.9, ev_ebitda:null, growth:24.6, margin:-0.2, rev:1462, ebitda:-3, net_debt:-600, live:true, included:true},
+  {name:"Salesforce", ticker:"CRM", segment:"Enterprise Applications", ev:187876, ev_rev:4.3, ev_ebitda:9.8, growth:12.0, margin:43.6, rev:43938, ebitda:19143, net_debt:27885, live:true, included:true},
+  {name:"ServiceNow", ticker:"NOW", segment:"Enterprise Applications", ev:95282, ev_rev:6.2, ev_ebitda:15.7, growth:22.2, margin:39.4, rev:15431, ebitda:6078, net_debt:2917, live:true, included:true},
+  {name:"Workday", ticker:"WDAY", segment:"Enterprise Applications", ev:41138, ev_rev:3.9, ev_ebitda:11.3, growth:12.5, margin:34.8, rev:10429, ebitda:3629, net_debt:-181, live:true, included:true},
+  {name:"Adobe", ticker:"ADBE", segment:"Enterprise Applications", ev:87298, ev_rev:3.4, ev_ebitda:7.0, growth:12.5, margin:48.3, rev:25970, ebitda:12544, net_debt:724, live:true, included:true},
+  {name:"Atlassian", ticker:"TEAM", segment:"Enterprise Applications", ev:36396, ev_rev:5.3, ev_ebitda:15.1, growth:23.7, margin:34.8, rev:6912, ebitda:2406, net_debt:-130, live:true, included:true},
+  {name:"Snowflake", ticker:"SNOW", segment:"Infrastructure &amp; Data", ev:107278, ev_rev:19.7, ev_ebitda:null, growth:34.3, margin:17.0, rev:5435, ebitda:926, net_debt:-61, live:true, included:true},
+  {name:"Datadog", ticker:"DDOG", segment:"Infrastructure &amp; Data", ev:61673, ev_rev:14.4, ev_ebitda:55.1, growth:34.4, margin:26.2, rev:4278, ebitda:1120, net_debt:-4247, live:true, included:true},
+  {name:"MongoDB", ticker:"MDB", segment:"Infrastructure &amp; Data", ev:24707, ev_rev:8.9, ev_ebitda:40.2, growth:28.0, margin:22.1, rev:2783, ebitda:614, net_debt:-2411, live:true, included:true},
+  {name:"Dynatrace", ticker:"DT", segment:"Infrastructure &amp; Data", ev:12923, ev_rev:5.9, ev_ebitda:19.3, growth:16.8, margin:30.7, rev:2182, ebitda:669, net_debt:-721, live:true, included:true},
+  {name:"GitLab", ticker:"GTLB", segment:"Infrastructure &amp; Data", ev:6505, ev_rev:6.2, ev_ebitda:34.2, growth:22.2, margin:18.0, rev:1055, ebitda:190, net_debt:-1257, live:true, included:true},
+  {name:"CrowdStrike", ticker:"CRWD", segment:"Cybersecurity", ev:232819, ev_rev:40.5, ev_ebitda:null, growth:26.6, margin:30.3, rev:5745, ebitda:1738, net_debt:-4620, live:true, included:true},
+  {name:"Zscaler", ticker:"ZS", segment:"Cybersecurity", ev:39668, ev_rev:11.3, ev_ebitda:40.5, growth:20.5, margin:27.9, rev:3514, ebitda:980, net_debt:-2195, live:true, included:true},
+  {name:"Okta", ticker:"OKTA", segment:"Cybersecurity", ev:33775, ev_rev:11.0, ev_ebitda:38.3, growth:10.9, margin:28.7, rev:3073, ebitda:882, net_debt:-2299, live:true, included:true},
+  {name:"Qualys", ticker:"QLYS", segment:"Cybersecurity", ev:6711, ev_rev:9.3, ev_ebitda:19.7, growth:10.5, margin:47.1, rev:721, ebitda:340, net_debt:-521, live:true, included:true},
+  {name:"Rubrik", ticker:"RBRK", segment:"Cybersecurity", ev:19823, ev_rev:12.0, ev_ebitda:null, growth:35.9, margin:10.0, rev:1654, ebitda:166, net_debt:-642, live:true, included:true},
+  {name:"Veeva Systems", ticker:"VEEV", segment:"Vertical Software", ev:35742, ev_rev:10.3, ev_ebitda:22.6, growth:17.0, margin:45.8, rev:3458, ebitda:1583, net_debt:-7243, live:true, included:true},
+  {name:"AppFolio", ticker:"APPF", segment:"Vertical Software", ev:6957, ev_rev:6.4, ev_ebitda:22.4, growth:19.4, margin:28.5, rev:1087, ebitda:310, net_debt:-307, live:true, included:true},
+  {name:"Procore", ticker:"PCOR", segment:"Vertical Software", ev:12278, ev_rev:8.3, ev_ebitda:30.1, growth:16.8, margin:27.5, rev:1486, ebitda:408, net_debt:314, live:true, included:true},
+  {name:"ServiceTitan", ticker:"TTAN", segment:"Vertical Software", ev:6819, ev_rev:6.4, ev_ebitda:31.4, growth:22.7, margin:20.3, rev:1065, ebitda:217, net_debt:-480, live:true, included:true},
+  {name:"Waystar", ticker:"WAY", segment:"Vertical Software", ev:6405, ev_rev:5.1, ev_ebitda:11.8, growth:20.5, margin:42.8, rev:1263, ebitda:541, net_debt:1187, live:true, included:true},
+  {name:"HubSpot", ticker:"HUBS", segment:"SMB/Consumer", ev:8774, ev_rev:2.4, ev_ebitda:9.6, growth:20.0, margin:25.6, rev:3587, ebitda:917, net_debt:-1297, live:true, included:true},
+  {name:"Shopify", ticker:"SHOP", segment:"SMB/Consumer", ev:177628, ev_rev:12.5, ev_ebitda:68.0, growth:33.1, margin:18.4, rev:14167, ebitda:2612, net_debt:-4727, live:true, included:true},
+  {name:"Paycom", ticker:"PAYC", segment:"SMB/Consumer", ev:11242, ev_rev:5.1, ev_ebitda:11.1, growth:9.2, margin:46.3, rev:2191, ebitda:1015, net_debt:556, live:true, included:true},
+  {name:"Paylocity", ticker:"PCTY", segment:"SMB/Consumer", ev:9282, ev_rev:5.1, ev_ebitda:13.9, growth:10.7, margin:36.8, rev:1815, ebitda:668, net_debt:-63, live:true, included:true},
+  {name:"Bending Spoons", ticker:"BSP", segment:"SMB/Consumer", ev:32125, ev_rev:13.0, ev_ebitda:24.7, growth:127.5, margin:52.4, rev:2479, ebitda:1299, net_debt:3885, live:true, included:true},
+  {name:"Klaviyo", ticker:"KVYO", segment:"SMB/Consumer", ev:6405, ev_rev:4.4, ev_ebitda:25.7, growth:26.2, margin:17.0, rev:1466, ebitda:249, net_debt:-705, live:true, included:true},
 ];
 PUBLIC.forEach(c => { c.r40 = (c.growth === null || c.margin === null) ? null : Math.round(c.growth + c.margin); });
 

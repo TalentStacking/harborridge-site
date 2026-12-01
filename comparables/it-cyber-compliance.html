@@ -288,7 +288,7 @@
   <div class="meta">
     <span id="meta-count">38 private transactions</span>
     <span>$ in millions</span>
-    <span id="meta-updated">Private: updated Mondays · Public: as of Sep 30, 2026 (cybersecurity software Nov 17, 2026)</span>
+    <span id="meta-updated">Private: updated Mondays · Public: as of Dec 1, 2026</span>
   </div>
 
   <form class="digest-inline" data-subscribe novalidate>
@@ -405,7 +405,7 @@
       <div class="stat">
         <div class="stat-label">Median EV / LTM EBITDA</div>
         <div class="stat-num" id="pub-med-ebitda">12.5x</div>
-        <div class="stat-desc">As of Sep 30, 2026</div>
+        <div class="stat-desc">As of Dec 1, 2026</div>
       </div>
       <div class="stat">
         <div class="stat-label">Avg Rule of 40</div>
@@ -429,7 +429,7 @@
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search company..." id="public-search">
       <span class="result-count" id="public-result-count">11 companies</span>
-      <span class="as-of" id="public-as-of">As of Sep 30, 2026</span>
+      <span class="as-of" id="public-as-of">As of Dec 1, 2026 · 1:44 PM ET</span>
       <button type="button" class="refresh-btn" id="public-refresh" title="Pull current prices and market caps">↻ Refresh</button>
       <span class="refresh-msg" id="public-refresh-msg" role="status"></span>
       <a class="csv-link" href="#" id="public-csv">⬇ Download CSV</a>
@@ -465,11 +465,11 @@
 
     <div class="methodology">
       <div class="method-label">Public Comps Methodology</div>
-      <p><strong>Universe.</strong> US-listed cybersecurity software companies (CrowdStrike, Zscaler, Okta, Qualys, Rubrik; figures as of Nov 17, 2026; also on the <a href="/comparables/software">Software</a> page) and companies most relevant to compliance buyers: UL Solutions (testing, inspection and certification) and government IT and managed services firms active in CMMC and FedRAMP (Leidos, CACI, Parsons, SAIC, Kratos). UL Solutions figures are LTM through Sep 30, 2026 and exclude the Eurofins E&amp;E business acquired Oct 1, 2026.</p>
-      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of September 30, 2026. LTM revenue and adjusted EBITDA come from each company's latest earnings release (UL Solutions, CACI and Parsons through Sep 30, 2026; Leidos through Oct 2, 2026; SAIC through Jul 31, 2026; Kratos through Sep 27, 2026). Click Refresh to pull current share prices and market caps; enterprise value is then recalculated using net debt from the latest filing, and EV / Rev and EV / EBITDA are recomputed against the same LTM financials. Kratos (41.1x EV / EBITDA) is shown in the table but excluded from the averages and medians as an outlier. EV / EBITDA is n/m where EBITDA is negative or the multiple exceeds 100x, and those companies are left out of the EBITDA median.</p>
+      <p><strong>Universe.</strong> US-listed cybersecurity software companies (CrowdStrike, Zscaler, Okta, Qualys, Rubrik; also on the <a href="/comparables/software">Software</a> page) and companies most relevant to compliance buyers: UL Solutions (testing, inspection and certification) and government IT and managed services firms active in CMMC and FedRAMP (Leidos, CACI, Parsons, SAIC, Kratos). UL Solutions figures are LTM through Sep 30, 2026 and exclude the Eurofins E&amp;E business acquired Oct 1, 2026.</p>
+      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of December 1, 2026. LTM revenue and adjusted EBITDA come from each company's latest earnings release (UL Solutions, CACI, Parsons and Qualys through Sep 30, 2026; Leidos through Oct 2, 2026; SAIC and Okta through Jul 31, 2026; Kratos through Sep 27, 2026; CrowdStrike, Zscaler and Rubrik through Oct 31, 2026). For the cybersecurity companies, EBITDA is company-reported adjusted EBITDA where reported (Qualys), otherwise non-GAAP operating income plus depreciation and amortization from the cash flow statement. Click Refresh to pull current share prices and market caps; enterprise value is then recalculated using net debt from the latest filing, and EV / Rev and EV / EBITDA are recomputed against the same LTM financials. Kratos (27.3x EV / EBITDA) is shown in the table but excluded from the averages and medians as an outlier. EV / EBITDA is n/m where EBITDA is negative or the multiple exceeds 100x, and those companies are left out of the EBITDA median.</p>
       <p><strong>Rule of 40.</strong> Fiscal year-to-date revenue growth plus LTM EBITDA margin.</p>
       <p><strong>EV / EBITDA over time.</strong> Each quarterly point uses that quarter-end closing price, diluted weighted-average shares, and net debt (total debt less cash) and LTM operating income from SEC filings for the latest fiscal quarter ended on or before that date. To keep the table's EBITDA definitions, each company's LTM EBITDA is rolled back from the table figure by the change in reported LTM operating income. Kratos is excluded. The final point is today's live value.</p>
-      <div class="updated" id="public-updated">Figures as of September 30, 2026 (prices) and the latest reported quarter (financials and net debt).</div>
+      <div class="updated" id="public-updated">Financials as of latest reported quarter (through Oct 31, 2026). Prices last saved: December 1, 2026, 1:44 PM ET.</div>
     </div>
 
   </div>
@@ -590,26 +590,30 @@ const DEALS = [
 ];
 
 // ============ PUBLIC COMPS ============
-// US$ millions, as of Sep 30, 2026. EV = Sep 30 close x latest diluted weighted-average shares + net debt (debt less cash, latest filing).
+// US$ millions, as of Dec 1, 2026. EV = market cap (/api/quotes?set=compliance, Dec 1, 2026 1:44 PM ET) + net debt (debt less cash and short-term investments, latest filing).
 // LTM revenue and adjusted EBITDA from company earnings releases: last fiscal year + fiscal YTD - prior-year YTD.
 //   ULS through Sep 30, 2026 (net cash reflects funds raised for the Eurofins E&E deal that closed Oct 1, 2026; E&E not in LTM);
 //   LDOS through Oct 2, 2026; CACI through Sep 30, 2026 (EBITDA as reported); PSN through Sep 30, 2026 (incl. noncontrolling interests);
 //   SAIC through Jul 31, 2026; KTOS through Sep 27, 2026 (no borrowings; finance leases excluded).
+// Cybersecurity (same values as the Software page): adjusted EBITDA where reported (QLYS), else non-GAAP operating income + cash flow D&A.
+//   CRWD through Oct 31, 2026 (net debt: 3.000% notes 747 - cash 5,367); ZS through Oct 31, 2026 (converts 1,697 - cash and ST inv. 3,891);
+//   OKTA through Jul 31, 2026 (no debt; cash and ST inv. 2,299); QLYS through Sep 30, 2026 (no debt; cash and ST securities 521);
+//   RBRK through Oct 31, 2026 (converts 1,134 - cash and ST inv. 1,776). Net debt at each company's latest quarter-end.
 // growth = fiscal YTD revenue growth YoY (%); margin = LTM EBITDA margin (%); r40 = growth + margin. included:false = shown but excluded from averages.
 // live:true = US-listed; Refresh pulls price and market cap from /api/quotes?set=compliance (Finnhub) and recomputes
 // EV = market cap + net_debt, holding LTM rev and EBITDA constant.
 const PUBLIC = [
-  {name:"UL Solutions",  ticker:"ULS",  segment:"TICC",                      ev:13136, ev_rev:4.1, ev_ebitda:15.1, growth:5.9, margin:27.2, rev:3186, ebitda:868, net_debt:-250, live:true, included:true},
-  {name:"Leidos",        ticker:"LDOS", segment:"Gov IT & Managed Services", ev:20626, ev_rev:1.2, ev_ebitda:8.4, growth:4.8, margin:13.7, rev:17795, ebitda:2445, net_debt:5397, live:true, included:true},
-  {name:"CACI",          ticker:"CACI", segment:"Gov IT & Managed Services", ev:18140, ev_rev:1.9, ev_ebitda:14.7, growth:8.2, margin:12.6, rev:9755, ebitda:1234, net_debt:4557, live:true, included:true},
-  {name:"Parsons",       ticker:"PSN",  segment:"Gov IT & Managed Services", ev:5436, ev_rev:0.9, ev_ebitda:10.6, growth:-0.9, margin:8.1, rev:6321, ebitda:514, net_debt:1060, live:true, included:true},
-  {name:"SAIC",          ticker:"SAIC", segment:"Gov IT & Managed Services", ev:7819, ev_rev:1.1, ev_ebitda:10.0, growth:3.8, margin:10.6, rev:7402, ebitda:781, net_debt:2359, live:true, included:true},
-  {name:"Kratos",        ticker:"KTOS", segment:"Gov IT & Managed Services", ev:6656, ev_rev:4.0, ev_ebitda:41.1, growth:29.9, margin:9.8, rev:1647, ebitda:162, net_debt:-1404, live:true, included:false},
-  {name:"CrowdStrike", ticker:"CRWD", segment:"Cybersecurity Software", ev:218700, ev_rev:40.5, ev_ebitda:null, growth:25.8, margin:2.0, rev:5400, ebitda:108, net_debt:-4200, live:true, included:true},
-  {name:"Zscaler", ticker:"ZS", segment:"Cybersecurity Software", ev:28500, ev_rev:8.5, ev_ebitda:null, growth:24.9, margin:1.3, rev:3353, ebitda:44, net_debt:-1600, live:true, included:true},
-  {name:"Okta", ticker:"OKTA", segment:"Cybersecurity Software", ev:27800, ev_rev:9.0, ev_ebitda:86.6, growth:10.6, margin:10.4, rev:3089, ebitda:321, net_debt:-2200, live:true, included:true},
-  {name:"Qualys", ticker:"QLYS", segment:"Cybersecurity Software", ev:5600, ev_rev:7.8, ev_ebitda:21.5, growth:10.7, margin:36.2, rev:718, ebitda:260, net_debt:-500, live:true, included:true},
-  {name:"Rubrik", ticker:"RBRK", segment:"Cybersecurity Software", ev:20000, ev_rev:12.9, ev_ebitda:null, growth:37.9, margin:-17.1, rev:1550, ebitda:-265, net_debt:-600, live:true, included:true},
+  {name:"UL Solutions",  ticker:"ULS",  segment:"TICC",                      ev:15617, ev_rev:4.9, ev_ebitda:18.0, growth:5.9, margin:27.2, rev:3186, ebitda:868, net_debt:-250, live:true, included:true},
+  {name:"Leidos",        ticker:"LDOS", segment:"Gov IT & Managed Services", ev:21625, ev_rev:1.2, ev_ebitda:8.8, growth:4.8, margin:13.7, rev:17795, ebitda:2445, net_debt:5397, live:true, included:true},
+  {name:"CACI",          ticker:"CACI", segment:"Gov IT & Managed Services", ev:18542, ev_rev:1.9, ev_ebitda:15.0, growth:8.2, margin:12.6, rev:9755, ebitda:1234, net_debt:4557, live:true, included:true},
+  {name:"Parsons",       ticker:"PSN",  segment:"Gov IT & Managed Services", ev:6972, ev_rev:1.1, ev_ebitda:13.6, growth:-0.9, margin:8.1, rev:6321, ebitda:514, net_debt:1060, live:true, included:true},
+  {name:"SAIC",          ticker:"SAIC", segment:"Gov IT & Managed Services", ev:8533, ev_rev:1.2, ev_ebitda:10.9, growth:3.8, margin:10.6, rev:7402, ebitda:781, net_debt:2359, live:true, included:true},
+  {name:"Kratos",        ticker:"KTOS", segment:"Gov IT & Managed Services", ev:4421, ev_rev:2.7, ev_ebitda:27.3, growth:29.9, margin:9.8, rev:1647, ebitda:162, net_debt:-1404, live:true, included:false},
+  {name:"CrowdStrike", ticker:"CRWD", segment:"Cybersecurity Software", ev:232819, ev_rev:40.5, ev_ebitda:null, growth:26.6, margin:30.3, rev:5745, ebitda:1738, net_debt:-4620, live:true, included:true},
+  {name:"Zscaler", ticker:"ZS", segment:"Cybersecurity Software", ev:39668, ev_rev:11.3, ev_ebitda:40.5, growth:20.5, margin:27.9, rev:3514, ebitda:980, net_debt:-2195, live:true, included:true},
+  {name:"Okta", ticker:"OKTA", segment:"Cybersecurity Software", ev:33775, ev_rev:11.0, ev_ebitda:38.3, growth:10.9, margin:28.7, rev:3073, ebitda:882, net_debt:-2299, live:true, included:true},
+  {name:"Qualys", ticker:"QLYS", segment:"Cybersecurity Software", ev:6711, ev_rev:9.3, ev_ebitda:19.7, growth:10.5, margin:47.1, rev:721, ebitda:340, net_debt:-521, live:true, included:true},
+  {name:"Rubrik", ticker:"RBRK", segment:"Cybersecurity Software", ev:19823, ev_rev:12.0, ev_ebitda:null, growth:35.9, margin:10.0, rev:1654, ebitda:166, net_debt:-642, live:true, included:true},
 ];
 PUBLIC.forEach(c => { c.r40 = Math.round(c.growth + c.margin); });
 

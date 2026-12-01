@@ -291,7 +291,7 @@
   <div class="meta">
     <span id="meta-count">65 private transactions</span>
     <span>$ in millions</span>
-    <span id="meta-updated">Private: updated Mondays · Public: as of Sep 30, 2026</span>
+    <span id="meta-updated">Private: updated Mondays · Public: as of Dec 1, 2026</span>
   </div>
 
   <form class="digest-inline" data-subscribe novalidate>
@@ -415,24 +415,24 @@
       <div class="stat">
         <div class="stat-label">Median EV / LTM EBITDA</div>
         <div class="stat-num" id="pub-med-ebitda">12.5x</div>
-        <div class="stat-desc">As of Sep 30, 2026</div>
+        <div class="stat-desc">As of Dec 1, 2026</div>
       </div>
       <div class="stat">
         <div class="stat-label">Avg Rule of 40</div>
         <div class="stat-num" id="pub-avg-r40">17</div>
-        <div class="stat-desc">2026E growth + EBITDA margin</div>
+        <div class="stat-desc">Revenue growth + EBITDA margin</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Median 2026E Growth</div>
+        <div class="stat-label">Median YoY Growth</div>
         <div class="stat-num" id="pub-med-growth">2.3%</div>
-        <div class="stat-desc">Consensus revenue growth</div>
+        <div class="stat-desc">Fiscal YTD revenue growth</div>
       </div>
     </div>
 
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search company..." id="public-search">
       <span class="result-count" id="public-result-count">6 companies</span>
-      <span class="as-of" id="public-as-of">As of Sep 30, 2026</span>
+      <span class="as-of" id="public-as-of">As of Dec 1, 2026 · 1:44 PM ET</span>
       <button type="button" class="refresh-btn" id="public-refresh" title="Pull current prices and market caps for US-listed names">↻ Refresh</button>
       <span class="refresh-msg" id="public-refresh-msg" role="status"></span>
       <a class="csv-link" href="#" id="public-csv">⬇ Download CSV</a>
@@ -447,8 +447,8 @@
             <th class="num">EV</th>
             <th class="num">EV / Rev</th>
             <th class="num">EV / EBITDA</th>
-            <th class="num">2026E Growth</th>
-            <th class="num">2026E EBITDA Margin</th>
+            <th class="num">Growth YoY</th>
+            <th class="num">EBITDA Margin</th>
             <th class="num">Rule of 40</th>
           </tr>
         </thead>
@@ -468,10 +468,10 @@
     <div class="methodology">
       <div class="method-label">Public Comps Methodology</div>
       <p><strong>Universe.</strong> US-listed technology services companies covered by our live price feed, combining digital engineering and large IT and BPO services firms into one set: Accenture, Cognizant, Genpact, EPAM, Globant and Grid Dynamics. Companies that report in other currencies (such as CGI, Wipro, CI&amp;T and Endava) are not included.</p>
-      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of September 30, 2026. Growth and margin are 2026 consensus estimates. Click Refresh to pull current share prices and market caps for all six; EV is recalculated using net debt implied at September 30, and EV / Rev and EV / EBITDA are recomputed against the same LTM financials.</p>
-      <p><strong>Rule of 40.</strong> 2026E revenue growth plus 2026E EBITDA margin.</p>
+      <p><strong>Multiples.</strong> Enterprise value divided by LTM revenue and LTM EBITDA, in US$ millions, as of December 1, 2026. LTM revenue and EBITDA come from each company's earnings releases (last fiscal year plus fiscal year-to-date less the prior-year period): Accenture through Aug 31, 2026 (fiscal 2026); Cognizant, Genpact, EPAM, Globant and Grid Dynamics through Sep 30, 2026. EBITDA is company-reported adjusted EBITDA where the company reports one (Grid Dynamics); otherwise adjusted (non-GAAP) operating income plus depreciation and amortization from the cash flow statement. Growth is fiscal year-to-date revenue growth year over year; EBITDA margin is LTM EBITDA divided by LTM revenue. Net debt is total debt (excluding leases) less cash and short-term investments at the latest quarter-end. Click Refresh to pull current share prices and market caps for all six; EV is recalculated holding net debt constant, and EV / Rev and EV / EBITDA are recomputed against the same LTM financials.</p>
+      <p><strong>Rule of 40.</strong> Fiscal YTD revenue growth year over year plus LTM EBITDA margin.</p>
       <p><strong>EV / EBITDA over time.</strong> Each quarterly point uses that quarter-end closing price, diluted weighted-average shares, and net debt (total debt less cash and short-term investments) and LTM operating income from SEC filings for the latest fiscal quarter ended on or before that date, for Accenture, Cognizant, Genpact and EPAM. To keep the table's EBITDA definitions, each company's LTM EBITDA is rolled back from the table figure by the change in reported LTM operating income. Globant (no quarterly SEC financials) and Grid Dynamics (near-zero operating income makes the roll-back unreliable) are left out of the chart. The final point is today's live value.</p>
-      <div class="updated" id="public-updated">Figures as of September 30, 2026. Refresh updates all six companies.</div>
+      <div class="updated" id="public-updated">Financials as of latest reported quarter (through Sep 30, 2026). Prices last saved: December 1, 2026, 1:44 PM ET.</div>
     </div>
 
   </div>
@@ -648,19 +648,21 @@ const DEALS = [
 ];
 
 // ============ PUBLIC COMPS ============
-// Source: Capital IQ / HRC research (HRC FedRAMP 20x whitepaper, Q2 2026). US$ millions, as of Jun 10, 2026.
-// growth = revenue growth YoY (%); margin = EBITDA margin (%); r40 = growth + margin. included:false = shown but excluded from averages.
+// US-listed tech services names. US$ millions, as of Dec 1, 2026. EV = market cap (/api/quotes?set=techservices, Dec 1, 2026 1:44 PM ET) + net_debt.
+// rev, ebitda = LTM from company earnings releases: last fiscal year + fiscal YTD - prior-year YTD.
+//   ACN through Aug 31, 2026 (FY2026; adjusted operating income excl. business optimization costs + D&A);
+//   CTSH, G, EPAM, GLOB through Sep 30, 2026 (adjusted / non-GAAP operating income + D&A); GDYN through Sep 30, 2026 (reported non-GAAP EBITDA).
+// net_debt = total debt (excl. leases) - cash and short-term investments at latest quarter-end (negative = net cash).
+// growth = fiscal YTD revenue growth YoY (%); margin = LTM EBITDA / LTM revenue (%); r40 = growth + margin. included:false = shown but excluded from averages.
 // live:true = US-listed; Refresh pulls price and market cap from /api/quotes?set=techservices (Finnhub) and recomputes
 // EV = market cap + net_debt, holding LTM rev and EBITDA constant.
-// US-listed tech services names (Capital IQ, as of Sep 30, 2026). $M. growth = 2026E revenue growth; margin = 2026E EBITDA margin.
-// rev and ebitda are implied LTM figures (EV / multiple); net_debt = EV - market cap. All names are live (Finnhub).
 const PUBLIC = [
-  {name:"Accenture", ticker:"ACN", segment:"Tech Services", ev:112046, ev_rev:1.5, ev_ebitda:8.0, growth:4.9, margin:19.5, rev:74697, ebitda:14006, net_debt:-166, live:true, included:true},
-  {name:"Cognizant", ticker:"CTSH", segment:"Tech Services", ev:26917, ev_rev:1.2, ev_ebitda:6.7, growth:5.2, margin:18.6, rev:22431, ebitda:4017, net_debt:1043, live:true, included:true},
-  {name:"Genpact", ticker:"G", segment:"Tech Services", ev:6360, ev_rev:1.2, ev_ebitda:7.2, growth:7.0, margin:18.7, rev:5300, ebitda:883, net_debt:894, live:true, included:true},
-  {name:"EPAM Systems", ticker:"EPAM", segment:"Tech Services", ev:4953, ev_rev:0.9, ev_ebitda:6.6, growth:3.7, margin:16.8, rev:5503, ebitda:750, net_debt:-637, live:true, included:true},
-  {name:"Globant", ticker:"GLOB", segment:"Tech Services", ev:1908, ev_rev:0.8, ev_ebitda:4.9, growth:-0.3, margin:19.9, rev:2385, ebitda:389, net_debt:410, live:true, included:true},
-  {name:"Grid Dynamics", ticker:"GDYN", segment:"Tech Services", ev:363, ev_rev:0.9, ev_ebitda:13.8, growth:6.4, margin:14.0, rev:403, ebitda:26, net_debt:-276, live:true, included:true},
+  {name:"Accenture", ticker:"ACN", segment:"Tech Services", ev:131975, ev_rev:1.8, ev_ebitda:9.4, growth:6.5, margin:19.0, rev:74183, ebitda:14069, net_debt:-2726, live:true, included:true},
+  {name:"Cognizant", ticker:"CTSH", segment:"Tech Services", ev:27877, ev_rev:1.3, ev_ebitda:6.9, growth:5.0, margin:18.6, rev:21891, ebitda:4069, net_debt:0, live:true, included:true},
+  {name:"Genpact", ticker:"G", segment:"Tech Services", ev:8194, ev_rev:1.5, ev_ebitda:8.1, growth:7.0, margin:18.8, rev:5344, ebitda:1007, net_debt:675, live:true, included:true},
+  {name:"EPAM Systems", ticker:"EPAM", segment:"Tech Services", ev:7550, ev_rev:1.3, ev_ebitda:7.3, growth:4.7, margin:18.2, rev:5649, ebitda:1029, net_debt:-940, live:true, included:true},
+  {name:"Globant", ticker:"GLOB", segment:"Tech Services", ev:2334, ev_rev:1.0, ev_ebitda:4.7, growth:-0.5, margin:20.5, rev:2445, ebitda:501, net_debt:258, live:true, included:true},
+  {name:"Grid Dynamics", ticker:"GDYN", segment:"Tech Services", ev:837, ev_rev:1.9, ev_ebitda:13.1, growth:6.8, margin:14.8, rev:433, ebitda:64, net_debt:-304, live:true, included:true},
 ];
 PUBLIC.forEach(c => { c.r40 = (c.growth === null || c.margin === null) ? null : Math.round(c.growth + c.margin); });
 
@@ -910,7 +912,7 @@ function downloadCSV(rows, filename) {
 
 document.getElementById("public-csv").addEventListener("click", e => {
   e.preventDefault();
-  const header = ["Company","Ticker","EV ($M)","EV/Rev","EV/EBITDA","2026E Growth %","2026E EBITDA Margin %","Rule of 40","Live refresh"];
+  const header = ["Company","Ticker","EV ($M)","EV/Rev","EV/EBITDA","Growth YoY %","EBITDA Margin %","Rule of 40","Live refresh"];
   const rows = [header, ...PUBLIC.map(c => [c.name.replace(/&amp;/g, "&"), c.ticker, c.ev, c.ev_rev, c.ev_ebitda, c.growth, c.margin, c.r40, c.live ? "Yes" : "No"])];
   downloadCSV(rows, "hrc-technology-services-public-comps.csv");
 });

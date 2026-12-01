@@ -53,3 +53,10 @@ Rules:
 
 ## 5. Report
 Send a push notification (PushNotification tool) and end your final response with the same short summary: vertical name; Slack post (if any); deals added to the page (date, target / acquirer, EV, multiples); page updates; report-only items (financings, venture rounds, reported processes); borderline deals not added and why; flags; commit hash (or "No changes this week"). Never use em dashes.
+
+## Cross-listing (per Cy, Dec 1 2026)
+A deal may appear on more than one vertical page when it genuinely fits both. Current cross-listings: cybersecurity software deals and the five cyber public comps (CRWD, ZS, OKTA, QLYS, RBRK) appear on both IT Compliance & Cybersecurity and Software; contact center / CX AI deals (e.g. Level AI, Cresta) appear on both CCaaS & UCaaS and AI. Clarity Business Solutions stays on Technology Services only.
+- Each page still applies its own inclusion rules. The Software page only takes a deal with a disclosed or computable EV / revenue, EV / ARR or EV / EBITDA multiple.
+- Before adding a deal, search every comparables/*.html page for the target. If it is already on another page, copy its date, ev, rev, ebitda, multiples, desc and url exactly so the copies match; only the category (and buyer_type where the page uses it) follows this page's list.
+- If you correct a figure on a cross-listed deal, say in your report which other page holds a copy that needs the same fix (your task may only edit its own page).
+- Within a page, a deal still gets exactly ONE category.

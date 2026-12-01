@@ -46,5 +46,5 @@ categories (only these four, exactly ONE per deal; per Cy Nov 21 2026, never lis
 Methodology line format: "Last updated: <Month D, YYYY>" (keep any time suffix already on the page).
 Hub card stat line: "<N> private deals · <X.X>x median EV/Rev · <Y.Y>x median EV/EBITDA".
 
-## Contact center AI (per Cy, Nov 30 2026)
-AI-native targets whose product is AI for contact centers or customer experience (e.g. Level AI / Five9, Cresta / Salesforce) belong on this page in the "CX AI" category and never also on the AI page. Every deal goes on exactly one page.
+## Contact center AI (per Cy, Dec 1 2026)
+AI-native contact center / CX AI targets (e.g. Level AI / Five9, Cresta / Salesforce) go on this page in the "CX AI" category and are cross-listed on the AI page too. See Cross-listing in the PLAYBOOK.

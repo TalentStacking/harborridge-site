@@ -37,5 +37,5 @@ Per Cy (Nov 23 2026): the Vantora (fka UP.Labs) / Silversmith growth investment 
 
 Security tiebreak (per Cy, Nov 30 2026): the target decides the page. AI-native targets whose product is AI (models, agents, AI infrastructure, AI observability) go here even when a security company buys them (e.g. CrowdStrike / Fiddler AI). Targets whose product is security, including security for AI (guardrails, AI firewalls, model scanning), go on the IT Compliance & Cybersecurity page, not here.
 
-## Contact center AI exception (per Cy, Nov 30 2026)
-AI-native targets whose product is AI for contact centers or customer experience (e.g. Level AI, Cresta, conversation intelligence, AI agents for customer service) go on the CCaaS & UCaaS page in the "CX AI" category, NOT on this page. List them in the report as "CX AI, goes to CCaaS & UCaaS". Every deal goes on exactly one page.
+## Contact center AI (per Cy, Dec 1 2026)
+AI-native contact center / CX AI targets (e.g. Level AI, Cresta) are cross-listed: they appear here AND on the CCaaS & UCaaS page. See Cross-listing in the PLAYBOOK; copy figures exactly from that page if the deal is already there.

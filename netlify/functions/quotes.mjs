@@ -13,10 +13,10 @@ const SETS = {
   ccaas: ["FIVN", "RNG", "NICE", "ZM", "EGHT"],
   compliance: ["ULS", "LDOS", "CACI", "PSN", "SAIC", "KTOS", "CRWD", "ZS", "OKTA", "QLYS", "RBRK"],
   techservices: ["ACN", "CTSH", "G", "EPAM", "GLOB", "GDYN"],
-  // 21 tickers = 42 Finnhub calls per uncached request, under the 60/minute free-tier limit.
-  // Cybersecurity names moved to the compliance set (IT Compliance & Cybersecurity page) Nov 30, 2026.
+  // 25 tickers = 50 Finnhub calls per uncached request, under the 60/minute free-tier limit.
+  // Cybersecurity names are in both this set and the compliance set (listed on both pages since Dec 1, 2026).
   software: ["BSP", "CRM", "NOW", "WDAY", "ADBE", "TEAM", "SNOW", "DDOG", "MDB", "DT", "GTLB",
-             "VEEV", "APPF", "PCOR", "TTAN", "WAY",
+             "CRWD", "ZS", "OKTA", "QLYS", "RBRK", "VEEV", "APPF", "PCOR", "TTAN", "WAY",
              "HUBS", "SHOP", "PAYC", "PCTY", "KVYO"],
   ai: ["SPCX", "ANT", "PLTR", "CRWV", "NBIS", "IREN", "CBRS", "AI", "BBAI", "SOUN", "TEM"],
 };

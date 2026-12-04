@@ -62,3 +62,8 @@ A deal goes on more than one vertical page ONLY when it is a very clearly define
 - Each run, also scan the other comparables pages for deals added in the last 14 days that are a very clear fit for your page too, and add them (copied exactly). Borderline ones go in the report as above.
 - If you correct a figure on a cross-listed deal, say in your report which other page holds a copy that needs the same fix (your task may only edit its own page).
 - Within a page, a deal still gets exactly ONE category.
+
+## Known exceptions (per Cy, Dec 4 2026; do not flag)
+- Core Business Solutions / LRQA (IT Compliance & Cybersecurity page): EV / EBITDA 18.6x with no EV or EBITDA figure is correct. HRC advised the deal, so the multiple is first-hand.
+- Vyopta / HP (CCaaS & UCaaS page): EV and multiples are estimates; keep them with the "Estimated" hover (est:true) and excluded from medians.
+- Mesh-AI / Indicium, Electric Mind / Motive Partners and Plain Concepts / Avanade (Technology Services page): non-US targets added on purpose as one-off exceptions to the US-target rule.

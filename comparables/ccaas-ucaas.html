@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== SEO ===== -->
-<title>CCaaS &amp; UCaaS Comparables — Harbor Ridge Capital</title>
+<title>CCaaS &amp; UCaaS Comparables | Harbor Ridge Capital</title>
 <meta name="description" content="Live private M&amp;A transaction multiples and public market comps in contact center, unified communications, and CX AI. Updated weekly.">
 <meta name="author" content="Harbor Ridge Capital">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.harborridgecap.com/comparables/ccaas-ucaas">
 <meta property="og:site_name" content="Harbor Ridge Capital">
-<meta property="og:title" content="CCaaS &amp; UCaaS Comparables — Harbor Ridge Capital">
+<meta property="og:title" content="CCaaS &amp; UCaaS Comparables | Harbor Ridge Capital">
 <meta property="og:description" content="Live private M&amp;A transaction multiples and public market comps in contact center, unified communications, and CX AI. Updated weekly.">
 <meta property="og:image" content="https://www.harborridgecap.com/assets/img/og-image.png">
 <meta property="og:locale" content="en_US">
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CCaaS &amp; UCaaS Comparables — Harbor Ridge Capital">
+<meta name="twitter:title" content="CCaaS &amp; UCaaS Comparables | Harbor Ridge Capital">
 <meta name="twitter:description" content="Live private M&amp;A transaction multiples and public market comps in contact center, unified communications, and CX AI. Updated weekly.">
 <meta name="twitter:image" content="https://www.harborridgecap.com/assets/img/og-image.png">
 
@@ -162,6 +162,7 @@
   #comps-table tfoot td { background: var(--cream, #f7f3ea); font-weight: 600; border-top: 2px solid var(--card-border); }
   #public-tfoot td { background: var(--cream, #f7f3ea); font-weight: 600; border-top: 2px solid var(--card-border); }
   #public-tfoot td.lbl { color: var(--green-deep); letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
+  .est-mult { border-bottom: 1px dotted currentColor; cursor: help; }
   #comps-table tfoot td.lbl { color: var(--green-deep); letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
   .seg-summary { margin-top: 18px; }
   .seg-summary .ss-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
@@ -537,17 +538,17 @@ const DEALS = [
   {date:"2026-09-28", target:"Sangoma Technologies", acquirer:"BRC Group Holdings", ev:204.0, rev:200.1, ev_rev:1.0, ebitda:28.7, ev_ebitda:7.1, vertical:"UCaaS", categories:["UCaaS"], desc:"Take-private at ~US$5.23 per share (~47% premium); expected to close by early 2027.", url:"https://www.businesswire.com/news/home/20260928333255/en/Sangoma-Technologies-Corporation-Enters-into-Definitive-Agreement-to-be-Acquired-by-BRC-Group-Holdings-Inc.", included:true},
   {date:"2026-09-01", target:"Gamma Communications", acquirer:"Epiris", ev:1456.7, rev:871.8, ev_rev:1.7, ebitda:191.3, ev_ebitda:7.6, vertical:"UCaaS (Europe)", categories:["Europe"], desc:"Recommended 1,120p cash offer by scheme of arrangement (53% premium). Europe.", url:"https://uctoday.com/gamma-communications-agrees-1-08bn-takeover-by-epiris", included:true},
   {date:"2026-06-15", target:"Fin (formerly Intercom)", acquirer:"Salesforce", ev:3600.0, rev:null, ev_rev:9.5, ebitda:null, ev_ebitda:null, vertical:"CCaaS / CX AI", categories:["CX AI"], desc:"About 9.5x LTM revenue. Rationale: Salesforce adds an AI-agent-first customer service platform to strengthen Agentforce in service.", url:"https://www.salesforce.com/news/press-releases/2026/06/15/salesforce-signs-definitive-agreement-to-acquire-fin", included:true},
-  {date:"2026-03-31", target:"Intermedia", acquirer:"26North", ev:750.0, rev:430.0, ev_rev:1.7, ebitda:null, ev_ebitda:7.5, vertical:"UCaaS", categories:["UCaaS"], desc:"Sponsor-to-sponsor buyout from Madison Dearborn; EV is midpoint of reported range, revenue is ARR.", url:"https://www.businesswire.com/news/home/20260331552841/en/26North-to-Acquire-Leading-Cloud-Communications-Firm-Intermedia", included:true},
+  {date:"2026-03-31", target:"Intermedia", acquirer:"26North", ev:750.0, rev:430.0, ev_rev:1.7, ebitda:100.0, ev_ebitda:7.5, vertical:"UCaaS", categories:["UCaaS"], desc:"Sponsor-to-sponsor buyout from Madison Dearborn; EV is midpoint of reported range, revenue is ARR.", url:"https://www.businesswire.com/news/home/20260331552841/en/26North-to-Acquire-Leading-Cloud-Communications-Firm-Intermedia", included:true},
   {date:"2025-11-24", target:"Phone.com", acquirer:"Ooma", ev:23.2, rev:22.5, ev_rev:1.0, ebitda:1.25, ev_ebitda:18.6, vertical:"UCaaS", categories:["UCaaS"], desc:"About $23.2M cash on $22 to 23M revenue and $1.0 to 1.5M adjusted EBITDA (midpoints used). Extends Ooma's SMB UCaaS position.", url:"https://www.businesswire.com/news/home/20251124744833/en/Ooma-Announces-Definitive-Agreement-to-Acquire-Phone.com", included:true},
   {date:"2025-11-10", target:"Megacall", acquirer:"Zadarma", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"UCaaS / Cloud PBX (Europe)", categories:["Europe"], desc:"Expands Zadarma in Spain and Europe.", url:"https://www.newsfilecorp.com/release/273467/Global-VoIP-Provider-Zadarma-Acquires-Spanish-Cloud-Communication-Provider-Megacall", included:true},
-  {date:"2025-11-02", target:"FluentStream", acquirer:"Ooma", ev:45.0, rev:null, ev_rev:1.8, ebitda:null, ev_ebitda:4.5, vertical:"UCaaS", categories:["UCaaS"], desc:"SMB UCaaS consolidation by Ooma.", url:"https://www.businesswire.com/news/home/20251103198580/en/Ooma-Announces-Definitive-Agreement-to-Acquire-FluentStream", included:true},
-  {date:"2025-08-25", target:"Verint", acquirer:"Thoma Bravo", ev:2058.4, rev:null, ev_rev:2.3, ebitda:null, ev_ebitda:17.1, vertical:"CCaaS / CX", categories:["CCaaS"], desc:"Take-private of public CX/CCaaS software vendor.", url:"https://www.thomabravo.com/press-releases/thoma-bravo-to-acquire-verint-to-join-forces-with-calabrio-to-create-an-ai-driven-customer-experience-powerhouse", included:true},
+  {date:"2025-11-02", target:"FluentStream", acquirer:"Ooma", ev:45.0, rev:null, ev_rev:1.8, ebitda:10.0, ev_ebitda:4.5, vertical:"UCaaS", categories:["UCaaS"], desc:"SMB UCaaS consolidation by Ooma.", url:"https://www.businesswire.com/news/home/20251103198580/en/Ooma-Announces-Definitive-Agreement-to-Acquire-FluentStream", included:true},
+  {date:"2025-08-25", target:"Verint", acquirer:"Thoma Bravo", ev:2058.4, rev:null, ev_rev:2.3, ebitda:120.4, ev_ebitda:17.1, vertical:"CCaaS / CX", categories:["CCaaS"], desc:"Take-private of public CX/CCaaS software vendor.", url:"https://www.thomabravo.com/press-releases/thoma-bravo-to-acquire-verint-to-join-forces-with-calabrio-to-create-an-ai-driven-customer-experience-powerhouse", included:true},
   {date:"2025-07-28", target:"Cognigy", acquirer:"NICE", ev:955.0, rev:null, ev_rev:14.7, ebitda:null, ev_ebitda:null, vertical:"CX AI (Europe)", categories:["Europe"], desc:"Agentic AI for CX; ~11.2x forward ARR. Excluded as outlier. Europe.", url:"https://www.businesswire.com/news/home/20250728113074/en", included:false},
   {date:"2025-01-14", target:"Starface", acquirer:"Gamma Communications", ev:199.9, rev:null, ev_rev:4.2, ebitda:null, ev_ebitda:null, vertical:"UCaaS (Europe)", categories:["Europe"], desc:"Gamma expands German UCaaS footprint. Europe.", url:"https://www.investegate.co.uk/announcement/rns/gamma-communications--gama/gamma-agrees-to-acquire-starface/8686490", included:true},
   {date:"2024-12-04", target:"Cogito", acquirer:"Verint", ev:38.5, rev:null, ev_rev:2.6, ebitda:null, ev_ebitda:null, vertical:"CCaaS / CX AI", categories:["CX AI"], desc:"Adds real-time AI agent guidance to Verint's CX platform.", url:"https://www.cxtoday.com/contact-center/verint-acquires-cogito-develops-a-bot-that-scores-live-customer-conversations/", included:true},
   {date:"2024-10-01", target:"Playvox", acquirer:"NICE", ev:40.0, rev:null, ev_rev:0.5, ebitda:null, ev_ebitda:null, vertical:"CCaaS / WEM", categories:["CCaaS"], desc:"Extends NICE CXone WEM to mid-market.", url:"https://cxtoday.com/playvox-confirms-nice-takeover-with-a-name-change", included:true},
-  {date:"2024-09-25", target:"Vyopta", acquirer:"HP", ev:60.0, rev:null, ev_rev:4.0, ebitda:null, ev_ebitda:40.0, vertical:"UC Software", categories:["UCaaS"], desc:"UC analytics / HP Poly. Excluded as EBITDA outlier.", url:"https://www.hp.com/us-en/newsroom/press-releases/2024/hp-strengthens-workforce-experience-platform-with-acquisition-of-vyopta.html", included:false},
-  {date:"2024-07-25", target:"BrightCloud Group", acquirer:"Gamma Communications", ev:11.6, rev:null, ev_rev:1.2, ebitda:null, ev_ebitda:10.2, vertical:"CCaaS Services", categories:["CCaaS"], desc:"Gamma adds Cisco-partnered CX integration services.", url:"https://gammagroup.co/resources/news/gamma-continues-drive-for-enterprise-growth-across-europe-with-acquisition-of-brightcloud-group/", included:true},
+  {date:"2024-09-25", target:"Vyopta", acquirer:"HP", ev:60.0, rev:null, ev_rev:4.0, ebitda:null, ev_ebitda:40.0, est:true, vertical:"UC Software", categories:["UCaaS"], desc:"UC analytics / HP Poly. Excluded as EBITDA outlier.", url:"https://www.hp.com/us-en/newsroom/press-releases/2024/hp-strengthens-workforce-experience-platform-with-acquisition-of-vyopta.html", included:false},
+  {date:"2024-07-25", target:"BrightCloud Group", acquirer:"Gamma Communications", ev:11.6, rev:null, ev_rev:1.2, ebitda:1.1, ev_ebitda:10.2, vertical:"CCaaS Services", categories:["CCaaS"], desc:"Gamma adds Cisco-partnered CX integration services.", url:"https://gammagroup.co/resources/news/gamma-continues-drive-for-enterprise-growth-across-europe-with-acquisition-of-brightcloud-group/", included:true},
   {date:"2024-07-03", target:"Starfish Associates", acquirer:"Persistent Systems", ev:15.4, rev:null, ev_rev:1.9, ebitda:null, ev_ebitda:null, vertical:"UC / CC Software", categories:["UCaaS"], desc:"Adds UC/CC software to Persistent's services platform.", url:"https://www.persistent.com/media/press-releases/persistent-acquires-starfish-associates-strengthening-its-position-in-ai-powered-contact-center-and-unified-communications/", included:true},
   {date:"2023-10-23", target:"2600Hz", acquirer:"Ooma", ev:33.0, rev:null, ev_rev:4.7, ebitda:null, ev_ebitda:null, vertical:"UCaaS", categories:["UCaaS"], desc:"Adds open-source, AI-enabled UC platform and APIs to Ooma.", url:"https://investors.ooma.com/news-releases/news-release-details/ooma-acquires-2600hz-inc-leader-communications-applications", included:true},
   {date:"2023-10-04", target:"LiveVox", acquirer:"NICE", ev:378.6, rev:null, ev_rev:2.6, ebitda:null, ev_ebitda:null, vertical:"CCaaS", categories:["CCaaS"], desc:"Adds proactive outreach to NICE CXone; ~2.6x NTM revenue.", url:"https://www.businesswire.com/news/home/20231004142500/en/NICE-to-Acquire-LiveVox-Revolutionizing-How-Organizations-Manage-Proactive-Outreach-With-the-Power-of-Conversational-AI-at-Scale", included:true},
@@ -679,7 +680,7 @@ function renderPrivate() {
         <td class="num">${fmtMoney(d.rev)}</td>
         <td class="num multiple">${fmtMult(d.ev_rev)}</td>
         <td class="num">${fmtMoney(d.ebitda)}</td>
-        <td class="num multiple">${fmtMult(d.ev_ebitda)}</td>
+        <td class="num multiple">${d.est && d.ev_ebitda != null ? `<span class="est-mult" title="Estimated based on industry research, not publicly available information">${fmtMult(d.ev_ebitda)}</span>` : fmtMult(d.ev_ebitda)}</td>
         <td class="desc">${d.desc}</td>
         <td class="link">${linkCell}</td>
       </tr>

@@ -67,3 +67,4 @@ A deal goes on more than one vertical page ONLY when it is a very clearly define
 - Core Business Solutions / LRQA (IT Compliance & Cybersecurity page): EV / EBITDA 18.6x with no EV or EBITDA figure is correct. HRC advised the deal, so the multiple is first-hand.
 - Vyopta / HP (CCaaS & UCaaS page): EV and multiples are estimates; keep them with the "Estimated" hover (est:true) and excluded from medians.
 - Mesh-AI / Indicium, Electric Mind / Motive Partners and Plain Concepts / Avanade (Technology Services page): non-US targets added on purpose as one-off exceptions to the US-target rule.
+- ElevenLabs / Kotoba (AI page): Japanese target added on purpose as a one-off exception to the US-target rule (per Cy, Dec 11 2026).

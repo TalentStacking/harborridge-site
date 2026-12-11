@@ -886,7 +886,9 @@ async function refreshPublic() {
       c.mcap = Math.round(q.mcap);
       c.ev = Math.round(q.mcap + c.net_debt);
       c.ev_rev = round1(c.ev / c.rev);
-      c.ev_ebitda = round1(c.ev / c.ebitda);
+      // Cybersecurity software uses the Software page rule (n/m when EBITDA is negative or the multiple is over 100x), so cross-listed rows match.
+      if (c.segment === "Cybersecurity Software") c.ev_ebitda = (c.ebitda > 0 && c.ev / c.ebitda <= 100) ? round1(c.ev / c.ebitda) : null;
+      else c.ev_ebitda = c.ebitda ? round1(c.ev / c.ebitda) : null;
       updated++;
     });
     renderPublic();

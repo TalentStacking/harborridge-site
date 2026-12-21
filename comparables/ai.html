@@ -356,7 +356,7 @@
 
     <div class="search-row">
       <input type="text" class="search-input" placeholder="Search target, acquirer, or focus..." id="search">
-      <span class="result-count" id="result-count">Showing 73 of 73</span>
+      <span class="result-count" id="result-count">Showing 76 of 76</span>
     </div>
 
     <!-- Table -->
@@ -399,7 +399,7 @@
       <p><strong>Multiples.</strong> Enterprise value divided by trailing revenue (EV / Rev) and EBITDA (EV / EBITDA). Where a deal was reported on annual recurring revenue or on current-year or next-year estimates, the basis is noted in the rationale. All deals with a multiple are included in the medians.</p>
       <p><strong>Dates.</strong> Where only the month of a transaction is known, the date is shown as the first of that month.</p>
       <p><strong>Buyer type.</strong> Strategic: corporate acquirers. Private equity: sponsor take-privates and platform investments. PE-backed strategic: acquisitions by sponsor-owned companies.</p>
-      <div class="updated">Last updated: December 14, 2026</div>
+      <div class="updated">Last updated: December 21, 2026</div>
     </div>
 
   </div>
@@ -547,6 +547,9 @@
 <script>
 // ============ PRIVATE DATA ============
 const DEALS = [
+  {date:"2026-12-21", target:"OpenHands (All Hands AI)", acquirer:"micro1", buyer_type:"Strategic", ev:100.0, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"Open-Source AI Coding Agents", categories:["AI Infrastructure & Developer Tools"], desc:"Over $100M incl. retention. Revenue not disclosed, so no multiple. Rationale: turns real agent activity into training and evaluation data.", url:"https://www.micro1.ai/blog/micro1-acquires-openhands", included:true},
+  {date:"2026-12-21", target:"Cardinal", acquirer:"CodeRabbit", buyer_type:"Strategic", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"Agent-Native Observability", categories:["Non-AI Targets"], desc:"Terms not disclosed. Observability data lake that agents query directly. Rationale: lets agents trace production defects back to code changes.", url:"https://www.coderabbit.ai/newsroom/coderabbit-acquires-cardinal-observability-autonomous-software-delivery", included:true},
+  {date:"2026-12-16", target:"Cline", acquirer:"Replit", buyer_type:"Strategic", ev:110.0, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"Open-Source AI Coding Agents", categories:["AI Infrastructure & Developer Tools"], desc:"All-stock, reported near $110M. Revenue not disclosed, so no multiple. Rationale: adds on-prem coding agents for enterprise control.", url:"https://www.replit.com/news/replit-acquires-cline", included:true},
   {date:"2026-12-10", target:"Lavender", acquirer:"ZoomInfo", buyer_type:"Strategic", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"AI Sales Email Intelligence", categories:["AI Applications"], desc:"Terms not disclosed. AI email coach and outreach agent; folds into ZoomInfo. Rationale: helps ZoomInfo's GTM agents write emails that earn replies.", url:"https://www.zoominfo.com/newsroom/press-releases/zoominfo-acquires-lavender", included:true},
   {date:"2026-12-09", target:"Openlayer", acquirer:"LogicMonitor (Vista Equity Partners)", buyer_type:"PE-backed strategic", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"AI Observability &amp; Evaluation", categories:["AI Infrastructure & Developer Tools"], desc:"Terms not disclosed. SF AI evaluation and observability platform. Rationale: adds AI observability and governance to autonomous IT operations.", url:"https://www.logicmonitor.com/press/logicmonitor-acquires-openlayer-to-put-trusted-ai-to-work", included:true},
   {date:"2026-12-08", target:"Tofu", acquirer:"HubSpot", buyer_type:"Strategic", ev:null, rev:null, ev_rev:null, ebitda:null, ev_ebitda:null, vertical:"AI Marketing Agents", categories:["AI Applications"], desc:"Terms not disclosed. SF AI agents for B2B campaigns and paid ads. Rationale: adds an ads agent that runs paid campaigns from HubSpot CRM data.", url:"https://agilebrandguide.com/hubspot-to-bring-on-ai-marketing-startup-tofu-adding-an-agent-that-runs-paid-campaigns-from-crm-data/", included:true},
